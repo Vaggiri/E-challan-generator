@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Challan</title>
+</head>
+<body>
+    <h2>Challans for Vehicle: <span th:text="${vehicleNumber}"></span></h2>
+    <div th:if="${#lists.isEmpty(challans)}">
+        <p>No unpaid challans found for this vehicle.</p>
+    </div>
+    <table th:unless="${#lists.isEmpty(challans)}">
+        <thead>
+            <tr>
+                <th>Challan ID</th>
+                <th>Violation</th>
+                <th>Fine</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="challan : ${challans}">
+                <td th:text="${challan.id}"></td>
+                <td th:text="${challan.violation}"></td>
+                <td th:text="${challan.fineAmount}"></td>
+                <td th:text="${challan.paymentStatus}"></td>
+                <td>
+                    <form th:if="${challan.paymentStatus == 'UNPAID'}" th:action="@{/pay-challan/{id}(id=${challan.id})}" method="post">
+                        <button type="submit">Pay Now</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/search">Search Again</a>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Search Challan</title>
+    </head>
+<body>
+    <h2>Check Your E-Challan</h2>
+    <form th:action="@{/view-challan}" method="post">
+        <label for="vehicleNumber">Enter Vehicle Number:</label>
+        <input type="text" id="vehicleNumber" name="vehicleNumber" required>
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>
